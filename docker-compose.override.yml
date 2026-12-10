@@ -1,0 +1,25 @@
+x-service: &service
+  build: ./app
+  depends_on:
+    redis-init:
+      condition: service_completed_successfully
+    mongo:
+      condition: service_started
+
+services:
+  evenements:
+    <<: *service
+    command: python evenements.py
+    ports: ["127.0.0.1:5001:5000"]
+  social:
+    <<: *service
+    command: python social.py
+    ports: ["127.0.0.1:5002:5000"]
+  calendrier:
+    <<: *service
+    command: python calendrier.py
+    ports: ["127.0.0.1:5003:5000"]
+  web:
+    <<: *service
+    command: python web.py
+    ports: ["127.0.0.1:8000:5000"]

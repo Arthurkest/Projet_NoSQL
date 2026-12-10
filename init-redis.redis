@@ -1,0 +1,22 @@
+SET evenement:evt1 '{"_id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris"}'
+SET evenement:evt2 '{"_id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris"}'
+SET evenement:evt3 '{"_id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon"}'
+SET utilisateur:u1 '{"_id": "u1", "pseudo": "Léa", "amis": ["u2", "u3"], "participations": ["evt1", "evt2"]}'
+SET utilisateur:u2 '{"_id": "u2", "pseudo": "Tom", "amis": ["u1"], "participations": ["evt1"]}'
+SET utilisateur:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": ["u1"], "participations": ["evt1", "evt3"]}'
+SET calendrier:u1 '{"_id": "u1", "pseudo": "Léa", "amis": [{"id": "u2", "pseudo": "Tom"}, {"id": "u3", "pseudo": "Sarah"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Tom", "Sarah"]}, {"id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris", "amis": []}]}'
+SET calendrier:u2 '{"_id": "u2", "pseudo": "Tom", "amis": [{"id": "u1", "pseudo": "Léa"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa"]}]}'
+SET calendrier:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": [{"id": "u1", "pseudo": "Léa"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa"]}, {"id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon", "amis": []}]}'
+XADD flux:evenements * type EvenementCree id evt1 nom "Phoenix" date 2027-08-28 ville Paris
+XADD flux:evenements * type EvenementCree id evt2 nom "Jazz au Sunset" date 2027-03-12 ville Paris
+XADD flux:evenements * type EvenementCree id evt3 nom "Les Nuits Sonores" date 2027-05-06 ville Lyon
+XADD flux:social * type UtilisateurCree id u1 pseudo "Léa"
+XADD flux:social * type UtilisateurCree id u2 pseudo "Tom"
+XADD flux:social * type UtilisateurCree id u3 pseudo "Sarah"
+XADD flux:social * type AmiAjoute userId u1 amiId u2
+XADD flux:social * type AmiAjoute userId u1 amiId u3
+XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt1
+XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt2
+XADD flux:social * type ParticipationAjoutee userId u2 evenementId evt1
+XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt1
+XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt3

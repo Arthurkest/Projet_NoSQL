@@ -1,0 +1,28 @@
+name: onyva
+
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "127.0.0.1:27017:27017"
+    volumes:
+      - ./init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js:ro
+
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      retries: 15
+
+  # Charge les données dans Redis puis s'arrête (normal)
+  redis-init:
+    image: redis:7
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./init-redis.redis:/init.redis:ro
+    command: ["sh", "-c", 'if [ "$$(redis-cli -h redis EXISTS flux:evenements)" = "0" ]; then redis-cli -h redis < /init.redis; fi']
