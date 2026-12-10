@@ -1,22 +1,101 @@
 SET evenement:evt1 '{"_id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris"}'
 SET evenement:evt2 '{"_id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris"}'
 SET evenement:evt3 '{"_id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon"}'
-SET utilisateur:u1 '{"_id": "u1", "pseudo": "Léa", "amis": ["u2", "u3"], "participations": ["evt1", "evt2"]}'
-SET utilisateur:u2 '{"_id": "u2", "pseudo": "Tom", "amis": ["u1"], "participations": ["evt1"]}'
-SET utilisateur:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": ["u1"], "participations": ["evt1", "evt3"]}'
-SET calendrier:u1 '{"_id": "u1", "pseudo": "Léa", "amis": [{"id": "u2", "pseudo": "Tom"}, {"id": "u3", "pseudo": "Sarah"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Tom", "Sarah"]}, {"id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris", "amis": []}]}'
-SET calendrier:u2 '{"_id": "u2", "pseudo": "Tom", "amis": [{"id": "u1", "pseudo": "Léa"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa"]}]}'
-SET calendrier:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": [{"id": "u1", "pseudo": "Léa"}], "evenements": [{"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa"]}, {"id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon", "amis": []}]}'
+SET evenement:evt4 '{"_id": "evt4", "nom": "Soirée Électro des Docks", "date": "2027-01-16", "ville": "Marseille"}'
+SET evenement:evt5 '{"_id": "evt5", "nom": "Rock sur la Garonne", "date": "2027-02-20", "ville": "Toulouse"}'
+SET evenement:evt6 '{"_id": "evt6", "nom": "Nuit du Rap", "date": "2027-03-27", "ville": "Lille"}'
+SET evenement:evt7 '{"_id": "evt7", "nom": "Printemps Pop", "date": "2027-04-10", "ville": "Nantes"}'
+SET evenement:evt8 '{"_id": "evt8", "nom": "Festival des Deux Rives", "date": "2027-06-19", "ville": "Bordeaux"}'
+SET evenement:evt9 '{"_id": "evt9", "nom": "Classique sous les étoiles", "date": "2027-07-03", "ville": "Paris"}'
+SET evenement:evt10 '{"_id": "evt10", "nom": "Reggae Plage", "date": "2027-07-17", "ville": "Nice"}'
+SET evenement:evt11 '{"_id": "evt11", "nom": "Metal Fest", "date": "2027-08-07", "ville": "Rennes"}'
+SET evenement:evt12 '{"_id": "evt12", "nom": "Folk en forêt", "date": "2027-09-11", "ville": "Strasbourg"}'
+SET utilisateur:u1 '{"_id": "u1", "pseudo": "Léa", "amis": ["u2", "u3", "u5", "u9"], "participations": ["evt1", "evt2", "evt7", "evt8"]}'
+SET utilisateur:u2 '{"_id": "u2", "pseudo": "Tom", "amis": ["u1", "u4", "u6"], "participations": ["evt1", "evt4", "evt6"]}'
+SET utilisateur:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": ["u1", "u5", "u7"], "participations": ["evt1", "evt3", "evt8", "evt9"]}'
+SET utilisateur:u4 '{"_id": "u4", "pseudo": "Hugo", "amis": ["u2", "u6", "u8"], "participations": ["evt4", "evt6", "evt11"]}'
+SET utilisateur:u5 '{"_id": "u5", "pseudo": "Emma", "amis": ["u1", "u3", "u7"], "participations": ["evt1", "evt7", "evt9"]}'
+SET utilisateur:u6 '{"_id": "u6", "pseudo": "Lucas", "amis": ["u2", "u4", "u10"], "participations": ["evt5", "evt6", "evt10"]}'
+SET utilisateur:u7 '{"_id": "u7", "pseudo": "Chloé", "amis": ["u5", "u9", "u3"], "participations": ["evt3", "evt7", "evt12"]}'
+SET utilisateur:u8 '{"_id": "u8", "pseudo": "Nathan", "amis": ["u4", "u10"], "participations": ["evt5", "evt10", "evt11"]}'
+SET utilisateur:u9 '{"_id": "u9", "pseudo": "Inès", "amis": ["u1", "u7"], "participations": ["evt2", "evt8", "evt9"]}'
+SET utilisateur:u10 '{"_id": "u10", "pseudo": "Yanis", "amis": ["u6", "u8"], "participations": ["evt4", "evt10", "evt11", "evt12"]}'
+SET calendrier:u1 '{"_id": "u1", "pseudo": "Léa", "amis": [{"id": "u2", "pseudo": "Tom"}, {"id": "u3", "pseudo": "Sarah"}, {"id": "u5", "pseudo": "Emma"}, {"id": "u9", "pseudo": "Inès"}], "evenements": [{"id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris", "amis": ["Inès"]}, {"id": "evt7", "nom": "Printemps Pop", "date": "2027-04-10", "ville": "Nantes", "amis": ["Emma"]}, {"id": "evt8", "nom": "Festival des Deux Rives", "date": "2027-06-19", "ville": "Bordeaux", "amis": ["Sarah", "Inès"]}, {"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Tom", "Sarah", "Emma"]}]}'
+SET calendrier:u2 '{"_id": "u2", "pseudo": "Tom", "amis": [{"id": "u1", "pseudo": "Léa"}, {"id": "u4", "pseudo": "Hugo"}, {"id": "u6", "pseudo": "Lucas"}], "evenements": [{"id": "evt4", "nom": "Soirée Électro des Docks", "date": "2027-01-16", "ville": "Marseille", "amis": ["Hugo"]}, {"id": "evt6", "nom": "Nuit du Rap", "date": "2027-03-27", "ville": "Lille", "amis": ["Hugo", "Lucas"]}, {"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa"]}]}'
+SET calendrier:u3 '{"_id": "u3", "pseudo": "Sarah", "amis": [{"id": "u1", "pseudo": "Léa"}, {"id": "u5", "pseudo": "Emma"}, {"id": "u7", "pseudo": "Chloé"}], "evenements": [{"id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon", "amis": ["Chloé"]}, {"id": "evt8", "nom": "Festival des Deux Rives", "date": "2027-06-19", "ville": "Bordeaux", "amis": ["Léa"]}, {"id": "evt9", "nom": "Classique sous les étoiles", "date": "2027-07-03", "ville": "Paris", "amis": ["Emma"]}, {"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa", "Emma"]}]}'
+SET calendrier:u4 '{"_id": "u4", "pseudo": "Hugo", "amis": [{"id": "u2", "pseudo": "Tom"}, {"id": "u6", "pseudo": "Lucas"}, {"id": "u8", "pseudo": "Nathan"}], "evenements": [{"id": "evt4", "nom": "Soirée Électro des Docks", "date": "2027-01-16", "ville": "Marseille", "amis": ["Tom"]}, {"id": "evt6", "nom": "Nuit du Rap", "date": "2027-03-27", "ville": "Lille", "amis": ["Tom", "Lucas"]}, {"id": "evt11", "nom": "Metal Fest", "date": "2027-08-07", "ville": "Rennes", "amis": ["Nathan"]}]}'
+SET calendrier:u5 '{"_id": "u5", "pseudo": "Emma", "amis": [{"id": "u1", "pseudo": "Léa"}, {"id": "u3", "pseudo": "Sarah"}, {"id": "u7", "pseudo": "Chloé"}], "evenements": [{"id": "evt7", "nom": "Printemps Pop", "date": "2027-04-10", "ville": "Nantes", "amis": ["Léa", "Chloé"]}, {"id": "evt9", "nom": "Classique sous les étoiles", "date": "2027-07-03", "ville": "Paris", "amis": ["Sarah"]}, {"id": "evt1", "nom": "Phoenix", "date": "2027-08-28", "ville": "Paris", "amis": ["Léa", "Sarah"]}]}'
+SET calendrier:u6 '{"_id": "u6", "pseudo": "Lucas", "amis": [{"id": "u2", "pseudo": "Tom"}, {"id": "u4", "pseudo": "Hugo"}, {"id": "u10", "pseudo": "Yanis"}], "evenements": [{"id": "evt5", "nom": "Rock sur la Garonne", "date": "2027-02-20", "ville": "Toulouse", "amis": []}, {"id": "evt6", "nom": "Nuit du Rap", "date": "2027-03-27", "ville": "Lille", "amis": ["Tom", "Hugo"]}, {"id": "evt10", "nom": "Reggae Plage", "date": "2027-07-17", "ville": "Nice", "amis": ["Yanis"]}]}'
+SET calendrier:u7 '{"_id": "u7", "pseudo": "Chloé", "amis": [{"id": "u5", "pseudo": "Emma"}, {"id": "u9", "pseudo": "Inès"}, {"id": "u3", "pseudo": "Sarah"}], "evenements": [{"id": "evt7", "nom": "Printemps Pop", "date": "2027-04-10", "ville": "Nantes", "amis": ["Emma"]}, {"id": "evt3", "nom": "Les Nuits Sonores", "date": "2027-05-06", "ville": "Lyon", "amis": ["Sarah"]}, {"id": "evt12", "nom": "Folk en forêt", "date": "2027-09-11", "ville": "Strasbourg", "amis": []}]}'
+SET calendrier:u8 '{"_id": "u8", "pseudo": "Nathan", "amis": [{"id": "u4", "pseudo": "Hugo"}, {"id": "u10", "pseudo": "Yanis"}], "evenements": [{"id": "evt5", "nom": "Rock sur la Garonne", "date": "2027-02-20", "ville": "Toulouse", "amis": []}, {"id": "evt10", "nom": "Reggae Plage", "date": "2027-07-17", "ville": "Nice", "amis": ["Yanis"]}, {"id": "evt11", "nom": "Metal Fest", "date": "2027-08-07", "ville": "Rennes", "amis": ["Hugo", "Yanis"]}]}'
+SET calendrier:u9 '{"_id": "u9", "pseudo": "Inès", "amis": [{"id": "u1", "pseudo": "Léa"}, {"id": "u7", "pseudo": "Chloé"}], "evenements": [{"id": "evt2", "nom": "Jazz au Sunset", "date": "2027-03-12", "ville": "Paris", "amis": ["Léa"]}, {"id": "evt8", "nom": "Festival des Deux Rives", "date": "2027-06-19", "ville": "Bordeaux", "amis": ["Léa"]}, {"id": "evt9", "nom": "Classique sous les étoiles", "date": "2027-07-03", "ville": "Paris", "amis": []}]}'
+SET calendrier:u10 '{"_id": "u10", "pseudo": "Yanis", "amis": [{"id": "u6", "pseudo": "Lucas"}, {"id": "u8", "pseudo": "Nathan"}], "evenements": [{"id": "evt4", "nom": "Soirée Électro des Docks", "date": "2027-01-16", "ville": "Marseille", "amis": []}, {"id": "evt10", "nom": "Reggae Plage", "date": "2027-07-17", "ville": "Nice", "amis": ["Lucas", "Nathan"]}, {"id": "evt11", "nom": "Metal Fest", "date": "2027-08-07", "ville": "Rennes", "amis": ["Nathan"]}, {"id": "evt12", "nom": "Folk en forêt", "date": "2027-09-11", "ville": "Strasbourg", "amis": []}]}'
 XADD flux:evenements * type EvenementCree id evt1 nom "Phoenix" date 2027-08-28 ville Paris
 XADD flux:evenements * type EvenementCree id evt2 nom "Jazz au Sunset" date 2027-03-12 ville Paris
 XADD flux:evenements * type EvenementCree id evt3 nom "Les Nuits Sonores" date 2027-05-06 ville Lyon
+XADD flux:evenements * type EvenementCree id evt4 nom "Soirée Électro des Docks" date 2027-01-16 ville Marseille
+XADD flux:evenements * type EvenementCree id evt5 nom "Rock sur la Garonne" date 2027-02-20 ville Toulouse
+XADD flux:evenements * type EvenementCree id evt6 nom "Nuit du Rap" date 2027-03-27 ville Lille
+XADD flux:evenements * type EvenementCree id evt7 nom "Printemps Pop" date 2027-04-10 ville Nantes
+XADD flux:evenements * type EvenementCree id evt8 nom "Festival des Deux Rives" date 2027-06-19 ville Bordeaux
+XADD flux:evenements * type EvenementCree id evt9 nom "Classique sous les étoiles" date 2027-07-03 ville Paris
+XADD flux:evenements * type EvenementCree id evt10 nom "Reggae Plage" date 2027-07-17 ville Nice
+XADD flux:evenements * type EvenementCree id evt11 nom "Metal Fest" date 2027-08-07 ville Rennes
+XADD flux:evenements * type EvenementCree id evt12 nom "Folk en forêt" date 2027-09-11 ville Strasbourg
 XADD flux:social * type UtilisateurCree id u1 pseudo "Léa"
 XADD flux:social * type UtilisateurCree id u2 pseudo "Tom"
 XADD flux:social * type UtilisateurCree id u3 pseudo "Sarah"
+XADD flux:social * type UtilisateurCree id u4 pseudo "Hugo"
+XADD flux:social * type UtilisateurCree id u5 pseudo "Emma"
+XADD flux:social * type UtilisateurCree id u6 pseudo "Lucas"
+XADD flux:social * type UtilisateurCree id u7 pseudo "Chloé"
+XADD flux:social * type UtilisateurCree id u8 pseudo "Nathan"
+XADD flux:social * type UtilisateurCree id u9 pseudo "Inès"
+XADD flux:social * type UtilisateurCree id u10 pseudo "Yanis"
 XADD flux:social * type AmiAjoute userId u1 amiId u2
 XADD flux:social * type AmiAjoute userId u1 amiId u3
+XADD flux:social * type AmiAjoute userId u1 amiId u5
+XADD flux:social * type AmiAjoute userId u1 amiId u9
+XADD flux:social * type AmiAjoute userId u2 amiId u4
+XADD flux:social * type AmiAjoute userId u2 amiId u6
+XADD flux:social * type AmiAjoute userId u3 amiId u5
+XADD flux:social * type AmiAjoute userId u4 amiId u6
+XADD flux:social * type AmiAjoute userId u4 amiId u8
+XADD flux:social * type AmiAjoute userId u5 amiId u7
+XADD flux:social * type AmiAjoute userId u6 amiId u10
+XADD flux:social * type AmiAjoute userId u7 amiId u9
+XADD flux:social * type AmiAjoute userId u8 amiId u10
+XADD flux:social * type AmiAjoute userId u3 amiId u7
 XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt1
 XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt2
+XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt7
+XADD flux:social * type ParticipationAjoutee userId u1 evenementId evt8
 XADD flux:social * type ParticipationAjoutee userId u2 evenementId evt1
+XADD flux:social * type ParticipationAjoutee userId u2 evenementId evt4
+XADD flux:social * type ParticipationAjoutee userId u2 evenementId evt6
 XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt1
 XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt3
+XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt8
+XADD flux:social * type ParticipationAjoutee userId u3 evenementId evt9
+XADD flux:social * type ParticipationAjoutee userId u4 evenementId evt4
+XADD flux:social * type ParticipationAjoutee userId u4 evenementId evt6
+XADD flux:social * type ParticipationAjoutee userId u4 evenementId evt11
+XADD flux:social * type ParticipationAjoutee userId u5 evenementId evt1
+XADD flux:social * type ParticipationAjoutee userId u5 evenementId evt7
+XADD flux:social * type ParticipationAjoutee userId u5 evenementId evt9
+XADD flux:social * type ParticipationAjoutee userId u6 evenementId evt5
+XADD flux:social * type ParticipationAjoutee userId u6 evenementId evt6
+XADD flux:social * type ParticipationAjoutee userId u6 evenementId evt10
+XADD flux:social * type ParticipationAjoutee userId u7 evenementId evt3
+XADD flux:social * type ParticipationAjoutee userId u7 evenementId evt7
+XADD flux:social * type ParticipationAjoutee userId u7 evenementId evt12
+XADD flux:social * type ParticipationAjoutee userId u8 evenementId evt5
+XADD flux:social * type ParticipationAjoutee userId u8 evenementId evt10
+XADD flux:social * type ParticipationAjoutee userId u8 evenementId evt11
+XADD flux:social * type ParticipationAjoutee userId u9 evenementId evt2
+XADD flux:social * type ParticipationAjoutee userId u9 evenementId evt8
+XADD flux:social * type ParticipationAjoutee userId u9 evenementId evt9
+XADD flux:social * type ParticipationAjoutee userId u10 evenementId evt4
+XADD flux:social * type ParticipationAjoutee userId u10 evenementId evt10
+XADD flux:social * type ParticipationAjoutee userId u10 evenementId evt11
+XADD flux:social * type ParticipationAjoutee userId u10 evenementId evt12
